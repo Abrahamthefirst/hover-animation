@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- link:css -->
+    <style>
+      :root {
+        --clr-neutral-900: hsl(207, 19%, 9%);
+        --clr-neutral-100: hsl(0, 0%, 100%);
+        --clr-accent-400: hsl(142, 90%, 61%);
+      }
+      *,
+      *::after,
+      *::before {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        line-height: 1.6;
+        font-family: sans-serif;
+        color: white;
+        background: var(--clr-neutral-900);
+      }
+      .card {
+        color: var(--clr-neutral-100);
+        background-image: url("./images\ \(1\).jpeg");
+        background-size: contain;
+        max-width: 32ch;
+        border-radius: 1rem;
+        overflow: hidden;
+        padding: 10rem 0 0;
+
+        transition: transform 500ms ease;
+      }
+      .card:hover,
+      .card:focus-within {
+        transform: scale(1.05);
+      }
+      .card-content {
+        --padding: 1.5rem;
+        padding: var(--padding);
+        background: linear-gradient(
+          hsl(0 0% 0% / 0),
+          hsl(20 0% 0% / 0.3) 20%,
+          hsl(0 0% 0% / 1)
+        );
+      }
+
+      .card-title {
+        position: relative;
+        width: max-content;
+      }
+      .card-title::after {
+        content: "";
+        position: absolute;
+        height: 3px;
+        border-radius: 100vw;
+        left: calc(var(--padding) * -1);
+        width: calc(100% + var(--padding));
+        bottom: -1px;
+        /* background-color: var(--clr-accent-400); */
+        background-color: rgb(58, 57, 57);
+        transform-origin: left;
+        transition: transform 500ms ease;
+      }
+      .card:hover .card-title::after,
+      .card:focus-within .card-title::after {
+        transition-delay: 500ms;
+        transform: scaleX(1);
+      }
+
+      .card-body {
+        color: rgb(255 255 255 / 0.8);
+      }
+
+      @media (hover) {
+        .card-content {
+          transform: translateY(74%);
+          transition: transform 500ms ease;
+        }
+        .card:hover .card-content,
+        .card:focus-within .card-content {
+          transform: translateY(0);
+          transition-delay: 500ms;
+        }
+        .card:focus-within .card-content {
+          transition-duration: 0ms;
+        }
+        .card-content > *:not(.card-title) {
+          opacity: 0;
+          transition: opacity 500ms linear;
+        }
+        .card:hover .card-content > *:not(.card-title),
+        .card:focus-within .card-content > *:not(.card-title) {
+          opacity: 1;
+          transition-delay: 1000ms;
+        }
+        .card-title::after {
+          transform: scaleX(0);
+        }
+      }
+      .button {
+        cursor: pointer;
+        display: inline-block;
+        padding: 0.5em 1.25em;
+        text-decoration: none;
+        color: var(--clr-neutral-900);
+        background-color: var(--clr-accent-400);
+        border: 0.25em;
+      }
+      .button:hover,
+      .button:focus {
+        background-color: var(--clr-neutral-100);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * *::before *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+          transition-delay: 0ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="card-content">
+        <h2 class="card-title">Something awesome</h2>
+        <p class="card-body">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Expedita
+          autem magni aut eveniet exercitationem
+        </p>
+        <a href="#" class="button">Learn More</a>
+      </div>
+    </div>
+  </body>
+</html>
